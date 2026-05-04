@@ -31,8 +31,9 @@ Spam filtreleme üzerine yapılan birçok demo projesi, çok kısıtlı ve "aş�
 4. `https://localhost:7110` üzerinden dashboard'a erişin.
 
 ## Ekran Görüntüsü
-*(Buraya kendi ekran görüntünüzü ekleyebilirsiniz)*
-Uygulama, analiz sonuçlarını dairesel grafikler ve karşılaştırmalı tablolarla sunan modern bir "Dark Theme" arayüze sahiptir.
+<img width="1779" height="758" alt="image" src="https://github.com/user-attachments/assets/2240ab50-74a7-42e7-b9b5-a4ca11e3689a" />
+<img width="1664" height="798" alt="image" src="https://github.com/user-attachments/assets/cd224950-7d98-4a30-862a-9081a3037512" />
+
 
 ---
 **Geliştirici:** Bilalmrgn
