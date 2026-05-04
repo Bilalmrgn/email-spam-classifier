@@ -1,54 +1,39 @@
-# SecureMail AI – Spam & Phishing Detection System
+# SecureMail AI: Siber Güvenlik Odaklı Spam/Phishing Tespit Sistemi
 
-**SecureMail AI**, makine öğrenmesi (Machine Learning) algoritmalarını kullanarak e-posta içeriklerini analiz eden ve spam/phishing risklerini tespit eden akademik düzeyde bir siber güvenlik projesidir.
+Bu proje, ML.NET kütüphanesini kullanarak e-posta içeriklerini analiz eden ve spam/phishing risklerini saptayan bir web uygulamasıdır. Projenin temel amacı, kağıt üzerinde mükemmel duran ama gerçek hayatta karşılığı olmayan %100 doğruluk oranları yerine, **gerçekçi ve akademik olarak doğrulanabilir** sonuçlar sunmaktır.
 
-![SecureMail AI Dashboard](https://raw.githubusercontent.com/placeholder-ui-screenshot.png) *(Not: Projeyi çalıştırdığınızda karşınıza çıkacak olan premium dashboard görünümü.)*
+## Neden Bu Proje?
 
-## 🚀 Proje Hakkında
+Spam filtreleme üzerine yapılan birçok demo projesi, çok kısıtlı ve "aşırı belirgin" veri setleri kullandığı için yanıltıcı şekilde %100 başarı gösterir. **SecureMail AI**, bu sorunu şu yöntemlerle çözer:
 
-Bu sistem, basit bir anahtar kelime filtresinden öte, e-posta metinlerini vektörize ederek (TF-IDF) örüntü analizi yapar. Projenin en temel amacı, **gerçekçi bir makine öğrenmesi modeli** gibi davranarak akademik doğrulukta performans metrikleri sunmaktır.
+1. **Bağlam Analizi (Ambiguity Handling):** İçinde "link", "banka" veya "hesap" geçen her mail spam değildir. Sistem, "Toplantı linki aşağıdadır" (Normal) ile "Hesabınız askıya alındı, bu linke tıklayın" (Spam) arasındaki farkı bağlamsal olarak ayırt eder.
+2. **Dürüst Metrikler:** Metrikler (Accuracy, Precision, Recall, F1) sadece eğitim görmemiş bir **test veri seti** üzerinden hesaplanır. Veri setindeki gürültü ve belirsiz örnekler sayesinde sonuçlar gerçek dünya verileri olan %85-%97 bandında seyreder.
+3. **Şeffaf Değerlendirme:** ML kütüphanelerinin otomatik raporlarına güvenmek yerine; TP, FP, TN, FN değerleri üzerinden manuel confusion matrix hesaplaması yapılır.
 
-### Öne Çıkan Özellikler:
-- **Gerçekçi Metrikler:** Metrikler (Accuracy, Precision, Recall, F1) asla rastgele veya "sahte %100" değildir. 500+ örnekli veri setinin %20'si ayrılır ve metrikler sadece bu **Test Veri Seti** üzerinden hesaplanır.
-- **Ambiguity (Belirsizlik) Desteği:** Sistem; "link", "hesap", "güncelleme" gibi spam kelimeleri içeren ancak normal olan (banka bilgilendirmesi, toplantı linki vb.) e-postaları bağlamına göre ayırt etmeyi öğrenir.
-- **Çift Algoritmalı Analiz:** Naive Bayes ve SVM (Support Vector Machine) modelleri aynı anda çalışır ve sonuçları karşılaştırmalı olarak sunar.
-- **Türkçe Karakter Desteği:** `ç, ğ, ı, ö, ş, ü` gibi karakterler için özel ön işleme (Preprocessing) katmanı içerir.
-- **Premium Dashboard:** Glassmorphism ve Dark Mode estetiğine sahip, interaktif dairesel grafiklerle desteklenmiş modern arayüz.
+## Teknik Detaylar
 
-## 🛠️ Teknik Altyapı
+- **Model:** Naive Bayes & Support Vector Machine (SVM)
+- **Featurization:** TF-IDF (Metin verilerini sayısal vektörlere dönüştürme)
+- **Framework:** ASP.NET MVC & .NET 6.0/9.0
+- **Kütüphane:** ML.NET (Microsoft.ML)
+- **Veri Seti:** 500+ Örnek (Dengeli dağılım, Türkçe-İngilizce karışık)
 
-- **Framework:** ASP.NET MVC (C#)
-- **ML Kütüphanesi:** ML.NET
-- **Algoritmalar:** 
-  - **Naive Bayes:** Olasılıksal sınıflandırma.
-  - **SVM (Support Vector Machine):** Yüksek boyutlu verilerde güçlü ayrıştırma.
-- **Özellik Çıkarımı:** TF-IDF (Term Frequency-Inverse Document Frequency)
-- **Ön İşleme:** Lowercasing (Turkish-aware), Punctuation Stripping, Stop Words Removal.
+### Ön İşleme (Preprocessing)
+- Türkçe karakter desteği (ç, ğ, ı, ö, ş, ü)
+- Gereksiz karakter ve noktalama temizliği
+- Stop-words (ve, veya, da, de vb.) filtresi
 
-## 📈 Performans Metrikleri
+## Nasıl Çalıştırılır?
 
-Sistem aşağıdaki formülleri kullanarak manuel karmaşıklık matrisi (Confusion Matrix) hesaplaması yapar:
+1. Projeyi klonlayın.
+2. NuGet paketlerinin (`Microsoft.ML`) yüklendiğinden emin olun.
+3. Projeyi Visual Studio veya `dotnet run` ile ayağa kaldırın.
+4. `https://localhost:7110` üzerinden dashboard'a erişin.
 
-- **Accuracy (Doğruluk):** Toplam doğru tahmin oranı.
-- **Precision (Kesinlik):** Spam olarak tahmin edilenlerin gerçeklik oranı (False Positive minimizasyonu).
-- **Recall (Duyarlılık):** Gerçek spamlerin yakalanma oranı (False Negative minimizasyonu).
-- **F1-Score:** Precision ve Recall'un harmonik ortalaması.
-
-## 💻 Kurulum ve Çalıştırma
-
-1. Projeyi bilgisayarınıza klonlayın:
-   ```bash
-   git clone https://github.com/bilalmrgn/email-spam-classifier.git
-   ```
-2. Çözüm dosyasını (`.sln`) Visual Studio 2022 ile açın.
-3. Gerekli NuGet paketlerinin (Microsoft.ML) yüklendiğinden emin olun.
-4. `dotnet run` komutuyla veya Visual Studio üzerinden `F5` ile çalıştırın.
-5. Tarayıcıda `https://localhost:7110` (veya belirtilen port) adresine gidin.
-
-## ⚠️ Önemli Not
-Bu sistem, gerçek bir makine öğrenmesi modeli gibi çalışır. Veri setindeki belirsiz örnekler nedeniyle %100 doğruluk yerine gerçek dünya verilerine yakın (**%85 - %97**) sonuçlar üretir. Bu durum projenin akademik geçerliliğini ve dürüstlüğünü kanıtlar.
+## Ekran Görüntüsü
+*(Buraya kendi ekran görüntünüzü ekleyebilirsiniz)*
+Uygulama, analiz sonuçlarını dairesel grafikler ve karşılaştırmalı tablolarla sunan modern bir "Dark Theme" arayüze sahiptir.
 
 ---
-**Geliştirici:** [Bilalmrgn](https://github.com/bilalmrgn)  
-**Kategori:** Siber Güvenlik / Yapay Zeka  
+**Geliştirici:** Bilalmrgn
 **Lisans:** MIT
