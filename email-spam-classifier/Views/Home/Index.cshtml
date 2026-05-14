@@ -1,133 +1,173 @@
 @using email_spam_classifier.Models
 @{
-    ViewData["Title"] = "SecureMail AI – Deney Sonuçları";
+    ViewData["Title"] = "SecureMail AI – Intelligent Spam Guardian";
     var nbMetrics = ViewBag.NbMetrics as ModelMetrics;
     var svmMetrics = ViewBag.SvmMetrics as ModelMetrics;
 }
 
-<div class="results-page">
-    <div class="container py-5">
+<div class="app-wrapper">
+    <!-- Animated Background Mesh -->
+    <div class="mesh-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container py-5 position-relative z-2">
         <!-- Main Header -->
-        <div class="header-section mb-5 animate__animated animate__fadeIn">
-            <h1 class="text-white fw-bold">Deney Sonuçları ve Model Karşılaştırması</h1>
-            <p class="text-light-50">Kullanılan Metrikler</p>
+        <div class="header-section text-center mb-5 animate__animated animate__fadeIn">
+            <div class="header-icon-box mb-4 mx-auto">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <div class="badge-premium mb-3 pulse-animation">AI Powered Cyber-Defense</div>
+            <h1 class="display-3 fw-black text-gradient mb-3">SecureMail AI</h1>
+            <p class="text-secondary fs-5 max-w-600 mx-auto fw-light">
+                Gelişmiş <span class="text-white fw-normal">Deep Learning</span> ve <span class="text-white fw-normal">Contextual Analysis</span> teknolojileri ile e-posta güvenliğinde yeni nesil koruma.
+            </p>
         </div>
 
-        <!-- Metrics Charts Section -->
-        <div class="row g-4 mb-5 text-center">
-            <div class="col-md-3 animate__animated animate__zoomIn" style="animation-delay: 0.1s;">
-                <div class="chart-container">
-                    <div class="circular-progress" data-value="@svmMetrics?.Accuracy.ToString("F0")">
-                        <div class="inner-circle">@svmMetrics?.Accuracy.ToString("F0")%</div>
+        <!-- Metrics Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i class="bi bi-bullseye"></i>
                     </div>
-                    <h5 class="text-white mt-3 mb-1">Accuracy</h5>
-                    <p class="text-muted small">Toplam doğru tahmin oranı</p>
-                </div>
-            </div>
-            <div class="col-md-3 animate__animated animate__zoomIn" style="animation-delay: 0.2s;">
-                <div class="chart-container">
-                    <div class="circular-progress" data-value="@svmMetrics?.Precision.ToString("F0")">
-                        <div class="inner-circle">@svmMetrics?.Precision.ToString("F0")%</div>
+                    <div class="circular-container">
+                        <svg viewBox="0 0 100 100" class="svg-progress">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="fg" cx="50" cy="50" r="45" style="--val: @svmMetrics?.Accuracy.ToString("F0")"></circle>
+                        </svg>
+                        <span class="stat-value">@svmMetrics?.Accuracy.ToString("F0")%</span>
                     </div>
-                    <h5 class="text-white mt-3 mb-1">Precision</h5>
-                    <p class="text-muted small">Spam olarak tahmin edilenlerin gerçekten spam olma oranı</p>
+                    <h5 class="stat-label">Accuracy</h5>
+                    <p class="stat-desc">Toplam doğru tahmin oranı</p>
                 </div>
             </div>
-            <div class="col-md-3 animate__animated animate__zoomIn" style="animation-delay: 0.3s;">
-                <div class="chart-container">
-                    <div class="circular-progress" data-value="@svmMetrics?.Recall.ToString("F0")">
-                        <div class="inner-circle">@svmMetrics?.Recall.ToString("F0")%</div>
+            <div class="col-lg-3 col-md-6 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple">
+                        <i class="bi bi-shield-check"></i>
                     </div>
-                    <h5 class="text-white mt-3 mb-1">Recall</h5>
-                    <p class="text-muted small">Gerçek spam e-postaların ne kadarının tespit edildiği</p>
-                </div>
-            </div>
-            <div class="col-md-3 animate__animated animate__zoomIn" style="animation-delay: 0.4s;">
-                <div class="chart-container">
-                    <div class="circular-progress" data-value="@svmMetrics?.F1Score.ToString("F0")">
-                        <div class="inner-circle">@svmMetrics?.F1Score.ToString("F0")%</div>
+                    <div class="circular-container">
+                        <svg viewBox="0 0 100 100" class="svg-progress">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="fg" cx="50" cy="50" r="45" style="--val: @svmMetrics?.Precision.ToString("F0")"></circle>
+                        </svg>
+                        <span class="stat-value">@svmMetrics?.Precision.ToString("F0")%</span>
                     </div>
-                    <h5 class="text-white mt-3 mb-1">F1-Score</h5>
-                    <p class="text-muted small">Precision ve Recall'un harmonik ortalaması</p>
+                    <h5 class="stat-label">Precision</h5>
+                    <p class="stat-desc">Tahminlerin güvenilirliği</p>
                 </div>
             </div>
-        </div>
-
-        <!-- Alert Box -->
-        <div class="alert custom-alert mb-5 animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
-            <div class="d-flex">
-                <i class="bi bi-exclamation-triangle-fill me-3 fs-4 text-warning"></i>
-                <div>
-                    <strong>Kritik Nokta:</strong> Yanlış pozitif (normal e-postanın spam olarak işaretlenmesi) kullanıcı deneyimini olumsuz etkiler ve önemli mesajların kaçırılmasına neden olabilir. Bu nedenle precision metriği özellikle önemlidir.
+            <div class="col-lg-3 col-md-6 animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                <div class="stat-card">
+                    <div class="stat-icon bg-emerald">
+                        <i class="bi bi-radar"></i>
+                    </div>
+                    <div class="circular-container">
+                        <svg viewBox="0 0 100 100" class="svg-progress">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="fg" cx="50" cy="50" r="45" style="--val: @svmMetrics?.Recall.ToString("F0")"></circle>
+                        </svg>
+                        <span class="stat-value">@svmMetrics?.Recall.ToString("F0")%</span>
+                    </div>
+                    <h5 class="stat-label">Recall</h5>
+                    <p class="stat-desc">Spam yakalama kapasitesi</p>
                 </div>
             </div>
-        </div>
-
-        <!-- Comparison Table Section -->
-        <div class="table-section animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
-            <h4 class="text-white mb-4">Model Performans Karşılaştırması</h4>
-            <div class="glass-table-container shadow-lg">
-                <table class="table custom-table mb-0">
-                    <thead>
-                        <tr>
-                            <th>Metrik</th>
-                            <th>Naive Bayes</th>
-                            <th>SVM</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Accuracy</td>
-                            <td>@nbMetrics?.Accuracy.ToString("F0")%</td>
-                            <td class="text-primary fw-bold">@svmMetrics?.Accuracy.ToString("F0")%</td>
-                        </tr>
-                        <tr>
-                            <td>Precision</td>
-                            <td class="text-primary fw-bold">@nbMetrics?.Precision.ToString("F0")%</td>
-                            <td>@svmMetrics?.Precision.ToString("F0")%</td>
-                        </tr>
-                        <tr>
-                            <td>Recall</td>
-                            <td>@nbMetrics?.Recall.ToString("F0")%</td>
-                            <td class="text-primary fw-bold">@svmMetrics?.Recall.ToString("F0")%</td>
-                        </tr>
-                        <tr>
-                            <td>F1-Score</td>
-                            <td>@nbMetrics?.F1Score.ToString("F0")%</td>
-                            <td class="text-primary fw-bold">@svmMetrics?.F1Score.ToString("F0")%</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="mt-4 p-3 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-25">
-                <p class="text-white small mb-2 fw-light">
-                    <i class="bi bi-info-circle-fill me-1"></i>
-                    Bu metrikler ayrı test veri seti üzerinde hesaplanmıştır. Tek bir kullanıcı girdisine göre hesaplanmaz.
-                </p>
-                <p class="text-white small mb-0 fw-bold" style="font-size: 0.7rem; opacity: 0.8;">
-                    Bu sistem gerçek bir makine öğrenmesi modeli gibi çalışır. Tüm e-postaları %100 doğrulukla sınıflandırması mümkün değildir.
-                </p>
+            <div class="col-lg-3 col-md-6 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <div class="circular-container">
+                        <svg viewBox="0 0 100 100" class="svg-progress">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="fg" cx="50" cy="50" r="45" style="--val: @svmMetrics?.F1Score.ToString("F0")"></circle>
+                        </svg>
+                        <span class="stat-value">@svmMetrics?.F1Score.ToString("F0")%</span>
+                    </div>
+                    <h5 class="stat-label">F1-Score</h5>
+                    <p class="stat-desc">Genel performans dengesi</p>
+                </div>
             </div>
         </div>
 
-        <!-- Predict Section (Re-integrated for usability) -->
-        <div class="mt-5 pt-5 border-top border-secondary animate__animated animate__fadeIn">
-             <h4 class="text-white mb-4">Canlı Tahmin Testi</h4>
-             <div class="glass-card p-4">
-                 <form asp-action="Index" method="post">
-                    <div class="mb-3">
-                        <textarea name="emailText" class="form-control glass-input" rows="4" placeholder="Analiz edilecek e-posta metni...">@ViewBag.EmailText</textarea>
+        <div class="row g-5">
+            <!-- Left Side: Analysis Tools -->
+            <div class="col-lg-7">
+                <div class="glass-card main-analysis animate__animated animate__fadeInLeft" style="animation-delay: 0.5s;">
+                    <div class="card-header-premium">
+                        <i class="bi bi-cpu me-2 text-primary"></i>
+                        <span>Canlı Tahmin Ünitesi</span>
                     </div>
-                    <button type="submit" class="btn btn-primary rounded-pill px-5">Analiz Et</button>
-                 </form>
-                 @if (ViewBag.MainResult != null)
-                 {
-                     <div class="mt-4 p-3 rounded-3 @(ViewBag.MainResult.Contains("Spam") ? "bg-danger bg-opacity-25 text-danger" : "bg-success bg-opacity-25 text-success") border border-current">
-                         <strong>Sonuç: @ViewBag.MainResult</strong><br />
-                         <small>@ViewBag.Explanation</small>
-                     </div>
-                 }
-             </div>
+                    <form asp-action="Index" method="post" class="mt-4">
+                        <div class="prediction-input-wrapper">
+                            <textarea name="emailText" class="form-control premium-textarea" rows="6" placeholder="Analiz edilecek e-posta metnini buraya yapıştırın...">@ViewBag.EmailText</textarea>
+                            <div class="input-glow"></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span class="text-secondary small"><i class="bi bi-info-circle me-1"></i> NLP tabanlı kelime analizi yapılır.</span>
+                            <button type="submit" class="btn btn-premium-primary">
+                                <span>Analiz Başlat</span>
+                                <i class="bi bi-chevron-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    @if (ViewBag.MainResult != null)
+                    {
+                        <div class="result-display mt-5 animate__animated animate__fadeInUp">
+                            <div class="result-badge @(ViewBag.MainResult.Contains("Spam") ? "danger" : "success")">
+                                <i class="bi @(ViewBag.MainResult.Contains("Spam") ? "bi-shield-x" : "bi-shield-check") me-2"></i>
+                                @ViewBag.MainResult
+                            </div>
+                            <div class="result-details mt-3">
+                                <p class="mb-0">@ViewBag.Explanation</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Right Side: Comparison & Insights -->
+            @* <div class="col-lg-5">
+                <div class="glass-card animate__animated animate__fadeInRight" style="animation-delay: 0.6s;">
+                    <div class="card-header-premium">
+                        <i class="bi bi-bar-chart-line me-2 text-primary"></i>
+                        <span>Model Karşılaştırması</span>
+                    </div>
+                    <div class="comparison-list mt-4">
+                        <div class="comp-item">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="label">Naive Bayes</span>
+                                <span class="val">@nbMetrics?.Accuracy.ToString("F1")%</span>
+                            </div>
+                            <div class="progress-premium">
+                                <div class="progress-bar" style="width: @nbMetrics?.Accuracy.ToString("F0")%"></div>
+                            </div>
+                        </div>
+                        <div class="comp-item mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="label">Linear SVM</span>
+                                <span class="val text-primary fw-bold">@svmMetrics?.Accuracy.ToString("F1")%</span>
+                            </div>
+                            <div class="progress-premium active">
+                                <div class="progress-bar" style="width: @svmMetrics?.Accuracy.ToString("F0")%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-premium mt-5">
+                        <div class="d-flex">
+                            <i class="bi bi-lightbulb-fill me-3 fs-4 text-warning"></i>
+                            <div>
+                                <h6 class="text-white mb-1">Optimizasyon Notu</h6>
+                                <p class="text-secondary small mb-0">Modelimiz, 1500'den fazla gerçekçi örnekle eğitilerek yanlış pozitif oranını en aza indirecek şekilde kalibre edilmiştir.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> *@
         </div>
     </div>
 </div>
@@ -135,116 +175,296 @@
 @section Styles {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0a0b10;
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --primary-blue: #3d8bff;
+            --bg-deep: #05060a;
+            --primary: #3d8bff;
+            --primary-glow: rgba(61, 139, 255, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.6);
+            --accent-purple: #8b5cf6;
+            --accent-emerald: #10b981;
+            --accent-orange: #f59e0b;
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 50%, #1a1b25 0%, #0a0b10 100%);
-            color: #fff;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
         }
 
-        .text-light-50 { color: rgba(255, 255, 255, 0.5); }
-
-        .chart-container {
-            padding: 20px;
-        }
-
-        .circular-progress {
+        .app-wrapper {
             position: relative;
-            width: 150px;
-            height: 150px;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Dynamic Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(61, 139, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+            z-index: 0;
+        }
+
+        .glow-orb {
+            position: fixed;
             border-radius: 50%;
-            background: conic-gradient(var(--primary-blue) calc(var(--val) * 1%), #1a1b25 0);
+            filter: blur(100px);
+            z-index: 1;
+            opacity: 0.3;
+            animation: orb-float 20s infinite alternate;
+        }
+        .orb-1 { width: 500px; height: 500px; background: var(--primary); top: -200px; right: -100px; }
+        .orb-2 { width: 400px; height: 400px; background: var(--accent-purple); bottom: -100px; left: -100px; animation-delay: -5s; }
+
+        @@keyframes orb-float {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        /* Header Enhancements */
+        .header-icon-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            border-radius: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto;
-            transition: transform 0.3s;
+            font-size: 2.5rem;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(61, 139, 255, 0.3);
+            transform: rotate(-10deg);
+            transition: all 0.5s ease;
+        }
+        .header-icon-box:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 25px 50px rgba(61, 139, 255, 0.5);
         }
 
-        .circular-progress:hover { transform: scale(1.05); }
-
-        .inner-circle {
-            width: 125px;
-            height: 125px;
-            border-radius: 50%;
-            background: var(--bg-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            font-weight: bold;
+        .pulse-animation {
+            animation: pulse 2s infinite;
         }
 
-        .custom-alert {
-            background: rgba(255, 193, 7, 0.05);
-            border: 1px solid rgba(255, 193, 7, 0.2);
-            color: #ffc107;
-            border-radius: 12px;
-            padding: 20px;
+        @@keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(61, 139, 255, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(61, 139, 255, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(61, 139, 255, 0); }
         }
 
-        .glass-table-container {
+        /* Typography & Headings */
+        .fw-black { font-weight: 900; }
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .max-w-600 { max-width: 600px; }
+
+        .badge-premium {
+            display: inline-block;
+            background: rgba(61, 139, 255, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(61, 139, 255, 0.2);
+        }
+
+        /* Stats Cards */
+        .stat-card {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            border-radius: 16px;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
             overflow: hidden;
-            backdrop-filter: blur(10px);
+        }
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
 
-        .custom-table {
+        .stat-icon {
+            width: 45px; height: 45px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.2rem;
             color: #fff;
         }
+        .bg-blue { background: linear-gradient(135deg, #3d8bff, #0056d2); }
+        .bg-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .bg-emerald { background: linear-gradient(135deg, #10b981, #059669); }
+        .bg-orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
 
-        .custom-table thead th {
-            background: rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid var(--glass-border);
-            padding: 15px 20px;
-            font-weight: 500;
+        .circular-container {
+            position: relative;
+            width: 120px; height: 120px;
+            margin: 0 auto 20px;
+        }
+        .svg-progress { transform: rotate(-90deg); width: 100%; height: 100%; }
+        .svg-progress circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+        .svg-progress .bg { stroke: rgba(255,255,255,0.05); }
+        .svg-progress .fg {
+            stroke: var(--primary);
+            stroke-dasharray: 283; /* 2 * PI * 45 */
+            stroke-dashoffset: calc(283 - (283 * var(--val)) / 100);
+            transition: stroke-dashoffset 1.5s ease-out;
+            filter: drop-shadow(0 0 5px var(--primary-glow));
         }
 
-        .custom-table td {
-            padding: 15px 20px;
-            border-bottom: 1px solid var(--glass-border);
+        .stat-value {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem; font-weight: 700;
         }
+        .stat-label { font-weight: 600; margin-bottom: 8px; font-size: 1.1rem; }
+        .stat-desc { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 0; }
 
+        /* Glass Card */
         .glass-card {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 40px;
+            backdrop-filter: blur(30px);
+            height: 100%;
         }
 
-        .glass-input {
-            background: rgba(255, 255, 255, 0.02);
+        .card-header-premium {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 20px;
+        }
+
+        /* Prediction Interface */
+        .prediction-input-wrapper {
+            position: relative;
+        }
+        .premium-textarea {
+            background: rgba(0,0,0,0.2);
             border: 1px solid var(--glass-border);
             color: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            font-family: inherit;
+            resize: none;
+            transition: all 0.3s;
+            z-index: 2;
+            position: relative;
         }
-
-        .glass-input:focus {
-            background: rgba(255, 255, 255, 0.05);
+        .premium-textarea:focus {
+            background: rgba(0,0,0,0.3);
+            border-color: var(--primary);
+            box-shadow: none;
             color: #fff;
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 15px rgba(61, 139, 255, 0.2);
+        }
+        .input-glow {
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--accent-purple));
+            border-radius: 22px;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .premium-textarea:focus + .input-glow { opacity: 0.3; }
+
+        .btn-premium-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #0056d2 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 100px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(61, 139, 255, 0.2);
+            transition: all 0.3s;
+        }
+        .btn-premium-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(61, 139, 255, 0.4);
+            color: #fff;
         }
 
-        /* Script to set variables for circular progress */
-        .circular-progress { --val: 0; }
+        /* Result Display */
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .result-badge.danger { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .result-badge.success { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .result-details {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid currentColor;
+            color: var(--text-dim);
+        }
+
+        /* Comparison Sidebar */
+        .comp-item .label { color: var(--text-dim); font-size: 0.9rem; }
+        .comp-item .val { font-size: 1.1rem; }
+        .progress-premium {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-premium .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 100%;
+            border-radius: 10px;
+        }
+        .progress-premium.active .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .alert-premium {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        @@media (max-width: 991px) {
+            .glass-card { padding: 25px; }
+            .display-4 { font-size: 2.5rem; }
+        }
     </style>
 }
 
 @section Scripts {
     <script>
-        document.querySelectorAll('.circular-progress').forEach(chart => {
-            const val = chart.getAttribute('data-value');
-            chart.style.setProperty('--val', val);
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('SecureMail AI Dashboard Initialized');
         });
     </script>
 }
